@@ -403,7 +403,7 @@ func handleWS(w http.ResponseWriter, req *http.Request) {
 	if m.token == "" {
 		m.token = fmt.Sprintf("anon-%d", time.Now().UnixNano())
 	}
-	m.plate = clampI(h.Pl, 0, 99)
+	m.plate = clampI(h.Pl, 0, 9999)
 	m.rp, m.wins, m.losses, m.bal = clampI(h.RP, 0, 1000000), clampI(h.W, 0, 1000000), clampI(h.L, 0, 1000000), clampI(h.Bal, 0, 100000000)
 	key := strings.ToLower(lname)
 
@@ -684,7 +684,7 @@ func handle(m *member, op string, msg map[string]any) {
 		enterBet(r)
 		r.broadcast()
 	case "plate":
-		m.plate = clampI(num("pl"), 0, 99)
+		m.plate = clampI(num("pl"), 0, 9999)
 		r.broadcast()
 	case "rename":
 		if n, ok := cleanName(str("name")); ok {
