@@ -1195,6 +1195,7 @@ func main() {
 	go keepAwake(selfPingEvery)
 	mux := http.NewServeMux()
 	mux.HandleFunc("/ws", handleWS)
+	mux.HandleFunc("/rb", handleRB) // game Hotfix 111: the rollback line of a fight (rb.go)
 	mux.HandleFunc("/lobbies", handleList)
 	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) { w.Write([]byte("ok")) })
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
